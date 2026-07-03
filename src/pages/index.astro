@@ -1,0 +1,748 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+<Layout>
+
+<!-- ===========================
+     HEADER
+=========================== -->
+<header class="header" id="header">
+  <a href="#top" class="logo">
+    <picture>
+      <source srcset="assets/img/optimized/logo.webp" type="image/webp">
+      <img src="assets/img/optimized/logo.png" alt="i-SPA DAIKANYAMA" width="400" height="400" decoding="async">
+    </picture>
+  </a>
+
+  <div class="header-actions">
+    <button class="lang-toggle" id="langToggle" aria-label="Language">
+      <span class="fi fi-jp lang-flag" id="langCurrentFlag"></span>
+      <span class="chevron">▾</span>
+    </button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="lang-dropdown" id="langDropdown">
+    <a href="/" class="current">
+      <span class="fi fi-jp lang-flag"></span>
+      <span class="lang-label">日本語</span>
+      <span class="lang-code">JP</span>
+    </a>
+    <a href="/en/">
+      <span class="fi fi-us lang-flag"></span>
+      <span class="lang-label">English</span>
+      <span class="lang-code">EN</span>
+    </a>
+    <a href="/zh/">
+      <span class="fi fi-cn lang-flag"></span>
+      <span class="lang-label">简体中文</span>
+      <span class="lang-code">ZH</span>
+    </a>
+    <a href="/es/">
+      <span class="fi fi-es lang-flag"></span>
+      <span class="lang-label">Español</span>
+      <span class="lang-code">ES</span>
+    </a>
+    <a href="/ko/">
+      <span class="fi fi-kr lang-flag"></span>
+      <span class="lang-label">한국어</span>
+      <span class="lang-code">KO</span>
+    </a>
+  </div>
+</header>
+
+<!-- ===========================
+     NAV (hamburger fullscreen)
+=========================== -->
+<nav class="nav-overlay" id="navOverlay">
+  <ul class="nav-list">
+    <li><a href="#top" data-close><span>TOP</span></a></li>
+    <li><a href="#concept" data-close><span>CONCEPT</span></a></li>
+    <li><a href="#features" data-close><span>FEATURES</span></a></li>
+    <li><a href="#menu" data-close><span>MENU &amp; PRICE</span></a></li>
+    <li><a href="#access" data-close><span>ACCESS</span></a></li>
+    <li><a href="#faq" data-close><span>Q&amp;A</span></a></li>
+    <li><a href="#booking" data-close><span>BOOKING</span></a></li>
+    <li><a href="#news" data-close><span>NEWS</span></a></li>
+  </ul>
+</nav>
+
+<!-- ===========================
+     01 HERO
+=========================== -->
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <picture class="hero-picture">
+      <source media="(min-width: 768px)" srcset="assets/img/optimized/hero-desktop.webp" type="image/webp">
+      <source media="(min-width: 768px)" srcset="assets/img/optimized/hero-desktop.jpg" type="image/jpeg">
+      <source srcset="assets/img/optimized/hero-mobile.webp" type="image/webp">
+      <img src="assets/img/optimized/hero-mobile.jpg" alt="" width="900" height="1599" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">あなただけの癒し空間</h1>
+    <p class="hero-subtitle">1日3名様限定<br>心身の疲れをほぐす完全個室サロン</p>
+    <a href="#booking" class="hero-cta">ご予約</a>
+  </div>
+</section>
+
+<!-- ===========================
+     02 CONCEPT
+=========================== -->
+<section class="section-wrap concept" id="concept">
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="label">CONCEPT</span>
+  </div>
+  <h2 class="section-title concept-title">周りを気にする必要は<em>ありません</em>。</h2>
+
+  <div class="concept-image reveal">
+    <picture>
+      <source srcset="assets/img/optimized/concept.webp" type="image/webp">
+      <img src="assets/img/optimized/concept.jpg" alt="代官山の完全個室サロンの空間" width="1600" height="900" loading="lazy" decoding="async">
+    </picture>
+  </div>
+
+  <div class="concept-body reveal">
+    <p>代官山の閑静な一角にひっそりと佇む<span class="nobr">『i-SPA代官山』</span>。ここは、ベッド1台・1日3名様のみをお迎えする完全個室サロンです。</p>
+    <p>大型サロン特有の慌ただしい空気や、他のお客様の話し声。リラックスするための場所で感じていた、わずかな緊張感すらも手放してください。</p>
+    <p>あなたをお迎えするのは、厳選されたアロマの深い香りと、熟練のセラピストの温かい手。日常の喧騒から完全に隔離されたこの空間で、心身の奥底に溜まった澱み（よどみ）を、ゆっくりと解き放ち、流していきます。</p>
+    <p>誰の目も気にすることのない、あなたのためだけの贅沢な時間。<br>極上の休息が、ここから始まります。</p>
+  </div>
+
+  <div class="salon-note reveal">
+    <strong>NOTICE</strong>
+    当店はリラクゼーションを目的とした完全予約制の健全サロンです。施術はすべて事前予約制でご案内しております。
+  </div>
+</section>
+
+<!-- ===========================
+     03 FEATURES（私たちのこだわり）
+=========================== -->
+<section class="section-wrap features" id="features">
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="label">FEATURES</span>
+  </div>
+  <h2 class="section-title"><em>こだわり</em></h2>
+
+  <div class="features-grid">
+    <article class="feature-card reveal" style="--feat-bg: url('assets/img/features/feature-01.jpg');">
+      <span class="feature-num">01</span>
+      <h3 class="feature-title">完全なプライベート空間</h3>
+      <p class="feature-desc">看板のない隠れ家サロン。ベッド1台のみの貸切空間で、ご来店からお帰りまで他のお客様とすれ違うことは一切ありません。</p>
+    </article>
+
+    <article class="feature-card reveal" style="--feat-bg: url('assets/img/features/feature-02.jpg');">
+      <span class="feature-num">02</span>
+      <h3 class="feature-title">1日3名様限定の特別感</h3>
+      <p class="feature-desc">お一人おひとりのお客様と真摯に向き合うため、ご予約は1日3枠のみ。前後のインターバルを長めに取り、ゆとりのあるおもてなしをお約束します。</p>
+    </article>
+
+    <article class="feature-card reveal" style="--feat-bg: url('assets/img/features/feature-03.jpg');">
+      <span class="feature-num">03</span>
+      <h3 class="feature-title">心身を流す極上のオールハンド</h3>
+      <p class="feature-desc">選び抜かれた高品質なアロマオイルを使用。ただほぐすだけでなく、手の温もりとセラピストの手技が、日常で蓄積した疲労や澱みを丁寧に流していきます。</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===========================
+     04 MENU & PRICE
+=========================== -->
+<section class="section-wrap menu" id="menu">
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="label">MENU &amp; PRICE</span>
+  </div>
+
+  <div class="menu-intro reveal">
+    <h3 class="menu-intro-head">その日その時の<br>あなたに最適なメニューをご用意</h3>
+    <p class="menu-intro-lead">お身体の状態や、<br>抱えているストレスは日々変化します。<br>i-SPA代官山では、<br>マニュアル通りの施術は行いません。<br>施術前の丁寧なカウンセリングをもとに、<br>3つのベースコースからあなただけの<br><span class="nobr">「フルオーダーメイド」</span>にて<span class="nobr">メニューを組み立てます。</span></p>
+  </div>
+
+  <div class="menu-list">
+
+    <!-- ===== 系統1: オイルリンパマッサージ ===== -->
+    <div class="menu-group reveal" data-menu-group="oil">
+      <header class="menu-group-header">
+        <h3 class="menu-group-title">
+          オイルリンパマッサージ
+        </h3>
+      </header>
+      <picture class="menu-group-image">
+        <source srcset="assets/img/optimized/menu-oil.webp?v=2" type="image/webp">
+        <img src="assets/img/optimized/menu-oil.jpg?v=2" alt="オイルリンパマッサージ施術風景" width="1200" height="800" loading="lazy" decoding="async">
+      </picture>
+      <div class="menu-group-items">
+
+        <div class="menu-item" data-menu-id="oil-90">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-oil-90">
+            <span class="menu-name">
+              全身ほぐれる<br>オイルリンパマッサージ<br>90分
+            </span>
+            <span class="menu-price"><span class="was">¥19,800</span>¥14,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-oil-90">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">ピンポイントでしっかりほぐす！どこのお店でもイマイチすっきりしないマッサージ難民の方におススメ◎オーダーメイド可能♪ご延長は10分ごとにオプションから追加可能です◎【公式予約割引適用】</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-menu-id="oil-120">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-oil-120">
+            <span class="menu-name">
+              オイルリンパマッサージ<br>＋ヘッドスパ<br>120分
+            </span>
+            <span class="menu-price"><span class="was">¥26,400</span>¥19,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-oil-120">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">日頃の頑張っている自分自身へのご褒美に！背面全身＋全面全身（お腹含む）＋ヘッドスパのコース◎解されながら至福の時間をお過ごしください♪ご延長は10分ごとにオプションから追加可能です◎【公式予約割引適用】</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== 系統2: ドライボディマッサージ ===== -->
+    <div class="menu-group reveal" data-menu-group="dry">
+      <header class="menu-group-header">
+        <h3 class="menu-group-title">
+          ドライボディマッサージ
+        </h3>
+      </header>
+      <picture class="menu-group-image">
+        <source srcset="assets/img/optimized/menu-dry.webp?v=2" type="image/webp">
+        <img src="assets/img/optimized/menu-dry.jpg?v=2" alt="ドライボディマッサージ施術風景" width="1200" height="592" loading="lazy" decoding="async">
+      </picture>
+      <div class="menu-group-items">
+
+        <div class="menu-item" data-menu-id="dry-60">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-dry-60">
+            <span class="menu-name">
+              ドライボディマッサージ<br>（指圧＋ストレッチ）<br>60分
+            </span>
+            <span class="menu-price"><span class="was">¥13,200</span>¥9,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-dry-60">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">お洋服の上から指圧しほぐします(ストレッチ含む)♪お辛い箇所を中心に、隙間時間でほぐしたい方へおすすめ◎オーダーメイドも可能♪【公式予約割引適用】</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-menu-id="dry-90">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-dry-90">
+            <span class="menu-name">
+              ドライボディマッサージ<br>（指圧＋ストレッチ）<br>90分
+            </span>
+            <span class="menu-price"><span class="was">¥19,800</span>¥14,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-dry-90">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">オイルは使わずお洋服の上から指圧しほぐします（ストレッチ含む）♪楽な時間が持続するようなお身体へ導きます！ご延長は10分ごとにオプションから追加可能です◎【公式予約割引適用】</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-menu-id="dry-120">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-dry-120">
+            <span class="menu-name">
+              ドライボディマッサージ<br>＋ドライヘッドスパ<br>120分
+            </span>
+            <span class="menu-price"><span class="was">¥26,400</span>¥19,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-dry-120">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">オイルは使わずお洋服の上から指圧しほぐします（ストレッチ含む）♪楽な時間が持続するようなお身体へ導きます！ご延長は10分ごとにオプションから追加可能です◎【公式予約割引適用】</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== 系統3: ドライヘッドスパ ===== -->
+    <div class="menu-group reveal" data-menu-group="head">
+      <header class="menu-group-header">
+        <h3 class="menu-group-title">
+          ドライヘッドスパ
+        </h3>
+      </header>
+      <picture class="menu-group-image">
+        <source srcset="assets/img/optimized/menu-head.webp" type="image/webp">
+        <img src="assets/img/optimized/menu-head.jpg" alt="ドライヘッドスパ施術風景" width="1200" height="800" loading="lazy" decoding="async">
+      </picture>
+      <div class="menu-group-items">
+
+        <div class="menu-item" data-menu-id="head-45">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-head-45">
+            <span class="menu-name">
+              ドライヘッドスパ<br>45分
+            </span>
+            <span class="menu-price">¥9,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-head-45">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">頭皮と目元の緊張をゆるめる。思考を休める静かな45分。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== オプション（項目を1件以上追加すると自動表示／0件なら非表示） ===== -->
+    <div class="menu-group menu-group-options reveal" data-menu-group="options" hidden>
+      <header class="menu-group-header">
+        <h3 class="menu-group-title">
+          オプション
+        </h3>
+      </header>
+      <ul class="menu-options-list">
+        <!-- OPTION_ITEMS_START : この範囲に <li class="menu-option-item"> を追加（CMS差し込み領域）。1件以上で自動表示されます。 -->
+        <!-- ▼追加テンプレート（コピーして name / desc / price を埋める。desc は任意）:
+        <li class="menu-option-item">
+          <span class="menu-option-name">オプション名</span>
+          <span class="menu-option-desc">説明文（任意・不要なら行ごと削除）</span>
+          <span class="menu-option-price">¥0,000</span>
+        </li>
+        -->
+        <!-- OPTION_ITEMS_END -->
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===========================
+     04 ACCESS
+=========================== -->
+<section class="section-wrap access" id="access">
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="label">ACCESS</span>
+  </div>
+  <h2 class="section-title">代官山駅より<br>徒歩<span class="acc-num">2</span>分。</h2>
+
+  <picture class="access-image reveal">
+    <source srcset="assets/img/optimized/interior-room.webp" type="image/webp">
+    <img src="assets/img/optimized/interior-room.jpg" alt="i-SPA代官山 店内・施術ルーム" width="1200" height="800" loading="lazy" decoding="async">
+  </picture>
+
+  <dl class="access-info reveal">
+    <div class="access-row">
+      <dt>Address</dt>
+      <dd>〒150-0021<br>東京都渋谷区恵比寿西2-20-8<br>パーフェクトルーム 611</dd>
+    </div>
+    <div class="access-row">
+      <dt>Tel</dt>
+      <dd><a href="tel:07092354442">070-9235-4442</a></dd>
+    </div>
+    <div class="access-row">
+      <dt>Station</dt>
+      <dd>代官山駅より徒歩2分<br>恵比寿駅より徒歩6分</dd>
+    </div>
+    <div class="access-row">
+      <dt>Hours</dt>
+      <dd>10:00 - 21:00<br>定休日：不定休</dd>
+    </div>
+    <div class="access-row">
+      <dt>Payment</dt>
+      <dd>Visa / Mastercard / JCB / American Express<br>交通系IC・PayPay・QRコード決済対応</dd>
+    </div>
+  </dl>
+
+  <div class="map-wrap reveal">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.1715667846534!2d139.7045798!3d35.6481444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bbec0690ab5%3A0xf41019f8118a046d!2zaS1TUEHku6PlrpjlsbEg44Oq44Oz44OR44Oe44OD44K144O844K444OY44OD44OJ44K544ORL2ktU1BBIERhaWthbnlhbWEgfCBPaWwgTHltcGhhdGljIE1hc3NhZ2UgJiBIZWFkIE1hc3NhZ2U!5e0!3m2!1sja!2sjp!4v1780390757668!5m2!1sja!2sjp"
+      title="i-SPA代官山 地図"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+
+<!-- ===========================
+     06 FAQ（Q&A）
+     ※回答はドラフト。クライアント確認後に確定
+=========================== -->
+<section class="section-wrap faq" id="faq">
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="label">Q&amp;A</span>
+  </div>
+  <h2 class="section-title">よくある<em>ご質問</em></h2>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span class="faq-mark">Q</span>
+        <span>初めてでも安心して利用できますか？</span>
+        <span class="faq-toggle" aria-hidden="true"></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">はい。施術前に丁寧なカウンセリングを行い、お身体の状態やご希望の圧加減をうかがってから、お一人おひとりに合わせた内容で施術いたします。リラクゼーションを目的とした完全予約制の健全サロンですので、初めての方も安心してお過ごしいただけます。</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span class="faq-mark">Q</span>
+        <span>予約は必要ですか？当日予約はできますか？</span>
+        <span class="faq-toggle" aria-hidden="true"></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">完全予約制です。オンライン予約または公式LINEより、空き状況をご確認のうえご予約ください。当日のご予約は空き枠がある場合に限りお受けできますので、お早めのご予約をおすすめいたします。</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span class="faq-mark">Q</span>
+        <span>着替えは必要ですか？手ぶらで行っても大丈夫ですか？</span>
+        <span class="faq-toggle" aria-hidden="true"></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">施術用のお着替えをご用意しておりますので、手ぶらでお越しいただけます。メニューによってはお着替えいただかずに受けられるものもございます。詳しくはご予約時・ご来店時にご案内いたします。</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span class="faq-mark">Q</span>
+        <span>どのメニューを選べばよいか分かりません。</span>
+        <span class="faq-toggle" aria-hidden="true"></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">その日のお身体の状態やお悩みにあわせて、3つのベースコースからセラピストが最適なメニューをご提案します。迷われた場合は、まずは<span class="nobr">「オイルリンパマッサージ 90分」</span>がおすすめです。</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false">
+        <span class="faq-mark">Q</span>
+        <span>支払い方法は？ クレジットカードは使えますか？</span>
+        <span class="faq-toggle" aria-hidden="true"></span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">各種クレジットカード（Visa / Mastercard / JCB / American Express）に対応しております。交通系IC・PayPay・QRコード決済などのキャッシュレス決済もご利用いただけます。当店はキャッシュレス推奨店です。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     07 BOOKING
+=========================== -->
+<section class="section-wrap booking" id="booking">
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="label">BOOKING</span>
+  </div>
+  <h2 class="section-title">ご予約</h2>
+
+  <div class="booking-card reveal">
+    <h3>オンライン予約</h3>
+    <p>当店は完全予約制です。空き状況を確認のうえ、ご希望の日時でご予約いただけます。</p>
+    <a href="#" class="booking-btn">予約</a>
+    <div class="lang-note">
+      <button class="lang-note-summary" type="button" aria-expanded="false" aria-controls="lang-note-detail">
+        <span class="lang-note-label">日本語以外の言語利用の方</span>
+        <span class="lang-note-toggle" aria-hidden="true"></span>
+      </button>
+      <div class="lang-note-detail" id="lang-note-detail">
+        <div class="lang-note-detail-inner">
+          <div class="lang-note-detail-content">
+            <p>※予約ページはブラウザの翻訳機能をご利用ください。</p>
+            <p>※予約時の曜日の表記など、一部翻訳が完璧でない場合があります。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     06 NEWS & LINKS
+=========================== -->
+<section class="section-wrap news" id="news">
+  <div class="section-label">
+    <span class="line"></span>
+    <span class="label">NEWS &amp; LINKS</span>
+  </div>
+  <h2 class="section-title">お知らせ</h2>
+
+  <div class="news-list">
+    <div class="news-item reveal">
+      <div class="news-date">2026.07.01</div>
+      <div class="news-title">ホームページを公開いたしました。</div>
+    </div>
+  </div>
+
+  <h3 style="font-family: var(--font-jp); font-weight: 300; font-size: 18px; letter-spacing: 0.1em; margin-bottom: 16px;">Follow us</h3>
+
+  <div class="sns-links">
+    <a href="https://www.instagram.com/i_spai_spa/" target="_blank" rel="noopener noreferrer" class="sns-link" aria-label="Instagram">
+      <img class="sns-ico" src="assets/img/sns/instagram.png" alt="Instagram">
+    </a>
+    <a href="https://line.me/R/ti/p/@622taojd" target="_blank" rel="noopener noreferrer" class="sns-link" aria-label="公式LINE">
+      <img class="sns-ico" src="assets/img/sns/line.png" alt="公式LINE">
+    </a>
+  </div>
+</section>
+
+<!-- ===========================
+     FOOTER
+=========================== -->
+<footer class="footer">
+  <div class="footer-logo">i-SPA . DAIKANYAMA</div>
+
+  <div class="footer-note">当店はリラクゼーションを目的として営業している。<br>完全予約制の健全サロンです。</div>
+
+  <div class="footer-links">
+    <a href="#" class="privacy-trigger" id="privacyTrigger">PRIVACY POLICY</a>
+    <a href="#access">ACCESS</a>
+    <a href="#booking">BOOKING</a>
+  </div>
+
+  <div class="footer-copy">© 2026 i-SPA DAIKANYAMA. All rights reserved.</div>
+</footer>
+
+<!-- ===========================
+     Privacy Policy Modal
+     ※内容はドラフト・本番前に法務確認推奨
+=========================== -->
+<div class="modal-overlay" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal-panel">
+    <button class="modal-close" id="privacyClose" aria-label="閉じる">&times;</button>
+    <h2 id="privacyTitle">プライバシーポリシー</h2>
+
+    <p>i-SPA代官山<span class="nobr">（以下「当店」）</span>は、お客様の個人情報の保護を重要と考え、以下の方針に基づき適切に取り扱います。</p>
+
+    <h3>1. 事業者情報</h3>
+    <dl>
+      <dt>事業者名</dt><dd>株式会社AK agency</dd>
+      <dt>代表者</dt><dd>神谷明良</dd>
+      <dt>所在地</dt><dd>〒150-0021 東京都渋谷区恵比寿西2-20-8 パーフェクトルーム611号室</dd>
+    </dl>
+
+    <h3>2. 取得する個人情報</h3>
+    <p>当店は、ご予約・お問い合わせの際に、お名前・メールアドレス・電話番号等の個人情報を取得する場合があります。</p>
+
+    <h3>3. 利用目的</h3>
+    <p>取得した個人情報は、ご予約の確認・ご連絡、お問い合わせへの対応、サービスの提供および品質向上のために利用します。</p>
+
+    <h3>4. 第三者への提供</h3>
+    <p>当店は、法令に基づく場合を除き、ご本人の同意なく個人情報を第三者へ提供することはありません。</p>
+
+    <h3>5. 個人情報の管理</h3>
+    <p>当店は、個人情報への不正アクセス・紛失・漏えい等を防止するため、適切な安全管理措置を講じます。</p>
+
+    <h3>6. 開示・訂正・削除</h3>
+    <p>ご本人からの個人情報の開示・訂正・利用停止・削除のご請求には、本人確認のうえ、合理的な範囲で速やかに対応いたします。</p>
+
+    <h3>7. アクセス解析ツール</h3>
+    <p>当サイトでは、利用状況の把握のためアクセス解析ツールを使用する場合があります。これにはCookieが用いられることがありますが、個人を特定する情報は含まれません。Cookieはブラウザの設定で無効化できます。</p>
+
+    <h3>8. お問い合わせ窓口</h3>
+    <p>個人情報の取扱いに関するお問い合わせは、下記までご連絡ください。<br>電話：070-9235-4442</p>
+
+    <h3>9. 改定</h3>
+    <p>本ポリシーの内容は、法令の変更等に応じて予告なく改定する場合があります。</p>
+
+    <div class="modal-meta">制定日：2026年7月1日</div>
+  </div>
+</div>
+
+<!-- ===========================
+     Persistent Reserve Bar
+=========================== -->
+<a href="#booking" class="reserve-bar" id="reserveBar" aria-label="ご予約はこちら">
+  <span class="reserve-bar-jp">ご予約</span>
+  <span class="reserve-bar-arrow">→</span>
+</a>
+
+<script is:inline>
+// ===========================
+// Hamburger menu
+// ===========================
+const menuBtn = document.getElementById('menuBtn');
+const navOverlay = document.getElementById('navOverlay');
+const langToggle = document.getElementById('langToggle');
+const langDropdown = document.getElementById('langDropdown');
+
+function closeLangDropdown() {
+  langToggle.classList.remove('active');
+  langDropdown.classList.remove('open');
+}
+
+function closeMenu() {
+  menuBtn.classList.remove('open');
+  navOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+menuBtn.addEventListener('click', () => {
+  closeLangDropdown(); // 言語が開いてたら閉じる
+  menuBtn.classList.toggle('open');
+  navOverlay.classList.toggle('open');
+  document.body.style.overflow = navOverlay.classList.contains('open') ? 'hidden' : '';
+});
+
+document.querySelectorAll('[data-close]').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+// ===========================
+// Language dropdown
+// ===========================
+langToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeMenu(); // ハンバーガー開いてたら閉じる
+  langToggle.classList.toggle('active');
+  langDropdown.classList.toggle('open');
+});
+
+// 外側クリックで閉じる
+document.addEventListener('click', (e) => {
+  if (!langDropdown.contains(e.target) && !langToggle.contains(e.target)) {
+    closeLangDropdown();
+  }
+});
+
+// ESCキーで閉じる
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeLangDropdown();
+    closeMenu();
+  }
+});
+
+// ===========================
+// Header scroll
+// ===========================
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// ===========================
+// Scroll reveal
+// ===========================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===========================
+// Persistent Reserve Bar
+// ===========================
+const reserveBar = document.getElementById('reserveBar');
+const heroSection = document.getElementById('top');
+const bookingSection = document.getElementById('booking');
+const footer = document.querySelector('.footer');
+
+// ヒーロー過ぎたら表示、予約セクション内とフッターでは隠す
+const barController = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.target === heroSection) {
+      // ヒーローが見えてる間は隠す（最初のCTAボタンで誘導）
+      if (entry.isIntersecting) {
+        reserveBar.classList.remove('visible');
+      } else {
+        reserveBar.classList.add('visible');
+      }
+    }
+    if (entry.target === bookingSection || entry.target === footer) {
+      // 予約セクション or フッター表示中は隠す（重複回避）
+      if (entry.isIntersecting) {
+        reserveBar.classList.add('hidden');
+      } else {
+        reserveBar.classList.remove('hidden');
+      }
+    }
+  });
+}, { threshold: 0.3 });
+
+barController.observe(heroSection);
+barController.observe(bookingSection);
+barController.observe(footer);
+
+// クリック時：予約バー一時的に隠してスムーズスクロール
+reserveBar.addEventListener('click', () => {
+  reserveBar.classList.add('hidden');
+});
+
+// ===========================
+// Menu accordion（独立開閉・キーボード操作はbutton要素のネイティブ動作）
+// ===========================
+document.querySelectorAll('.menu-summary, .lang-note-summary').forEach(summary => {
+  summary.addEventListener('click', () => {
+    const expanded = summary.getAttribute('aria-expanded') === 'true';
+    summary.setAttribute('aria-expanded', String(!expanded));
+  });
+});
+// オプション：項目(li)が1件以上あれば表示（0件なら hidden のまま）
+document.querySelectorAll('[data-menu-group="options"]').forEach(function (g) {
+  if (g.querySelector('.menu-option-item')) { g.hidden = false; g.classList.add('visible'); }
+});
+// ===========================
+// FAQ accordion（独立開閉）
+// ===========================
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    const answer = item.querySelector('.faq-a');
+    const isOpen = item.classList.toggle('open');
+    q.setAttribute('aria-expanded', String(isOpen));
+    answer.style.maxHeight = isOpen ? answer.scrollHeight + 'px' : '0px';
+  });
+});
+// ===========================
+// Privacy Policy modal
+// ===========================
+const privacyModal = document.getElementById('privacyModal');
+const privacyTrigger = document.getElementById('privacyTrigger');
+const privacyClose = document.getElementById('privacyClose');
+
+function openPrivacy(e) {
+  if (e) e.preventDefault();
+  privacyModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePrivacy() {
+  privacyModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+if (privacyTrigger) privacyTrigger.addEventListener('click', openPrivacy);
+if (privacyClose) privacyClose.addEventListener('click', closePrivacy);
+if (privacyModal) privacyModal.addEventListener('click', (e) => {
+  if (e.target === privacyModal) closePrivacy();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && privacyModal && privacyModal.classList.contains('open')) closePrivacy();
+});
+</script>
+
+</Layout>
