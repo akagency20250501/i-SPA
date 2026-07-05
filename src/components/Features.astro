@@ -1,11 +1,34 @@
+---
+import { useTranslations, DEFAULT_LOCALE } from '../i18n/utils.ts';
+import { pick } from '../lib/microcms/pick';
+import type { SiteContent } from '../lib/microcms/types';
+interface Props { locale?: string; content?: SiteContent | null }
+const { locale = DEFAULT_LOCALE, content = null } = Astro.props;
+const t = useTranslations(locale);
+// CMS: siteSettings.feature1..5 — show only blocks whose ja title is non-empty (schema rule).
+// Design constants kept static: numbered card + public/img bg (schema `feature_icon` unused here).
+const ss = content?.siteSettings ?? null;
+// fieldId は 2桁ゼロ埋め（feature01..feature05）。非空タイトルの枠のみ表示（schema運用ルール）。
+const featureNums = ss
+  ? ['01', '02', '03', '04', '05'].filter((n) => String((ss as unknown as Record<string, unknown>)[`feature${n}_title_ja`] ?? '').trim() !== '')
+  : [];
+---
 <section class="section-wrap features" id="features">
   <div class="section-label">
     <span class="line"></span>
-    <span class="label">FEATURES</span>
+    <span class="label">{t('label.features')}</span>
   </div>
-  <h2 class="section-title"><em>こだわり</em></h2>
+  <h2 class="section-title" set:html={t('title.features')}></h2>
 
   <div class="features-grid">
+    {ss && featureNums.length ? featureNums.map((n) => (
+      <article class="feature-card reveal" style={`--feat-bg: url('/img/features/feature-${n}.jpg');`}>
+        <span class="feature-num">{n}</span>
+        <h3 class="feature-title">{pick(ss, `feature${n}_title`, locale)}</h3>
+        <p class="feature-desc">{pick(ss, `feature${n}_desc`, locale)}</p>
+      </article>
+    )) : (
+    <Fragment>
     <article class="feature-card reveal" style="--feat-bg: url('/img/features/feature-01.jpg');">
       <span class="feature-num">01</span>
       <h3 class="feature-title">完全なプライベート空間</h3>
@@ -23,6 +46,7 @@
       <h3 class="feature-title">心身を流す極上のオールハンド</h3>
       <p class="feature-desc">選び抜かれた高品質なアロマオイルを使用。ただほぐすだけでなく、手の温もりとセラピストの手技が、日常で蓄積した疲労や澱みを丁寧に流していきます。</p>
     </article>
+    </Fragment>
+    )}
   </div>
 </section>
-

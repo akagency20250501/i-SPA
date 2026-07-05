@@ -1,19 +1,33 @@
+---
+import { useTranslations, DEFAULT_LOCALE } from '../i18n/utils.ts';
+import type { SiteContent } from '../lib/microcms/types';
+interface Props { locale?: string; content?: SiteContent | null }
+const { locale = DEFAULT_LOCALE, content = null } = Astro.props;
+const t = useTranslations(locale);
+// CMS: siteSettings scalars (address / business_hours / map_embed_url). Defaults equal the
+// current static values so key-less output is byte-identical. Tel / Station / Payment have
+// no schema field → kept static. access_text richEditor is unused (no matching UI slot).
+const ss = content?.siteSettings ?? null;
+const address = ss?.address || '〒150-0021<br>東京都渋谷区恵比寿西2-20-8<br>パーフェクトルーム 611';
+const businessHours = ss?.business_hours || '10:00 - 21:00<br>定休日：不定休';
+const mapUrl = ss?.map_embed_url || 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.1715667846534!2d139.7045798!3d35.6481444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bbec0690ab5%3A0xf41019f8118a046d!2zaS1TUEHku6PlrpjlsbEg44Oq44Oz44OR44Oe44OD44K144O844K444OY44OD44OJ44K544ORL2ktU1BBIERhaWthbnlhbWEgfCBPaWwgTHltcGhhdGljIE1hc3NhZ2UgJiBIZWFkIE1hc3NhZ2U!5e0!3m2!1sja!2sjp!4v1780390757668!5m2!1sja!2sjp';
+---
 <section class="section-wrap access" id="access">
   <div class="section-label">
     <span class="line"></span>
-    <span class="label">ACCESS</span>
+    <span class="label">{t('label.access')}</span>
   </div>
-  <h2 class="section-title">代官山駅より<br>徒歩<span class="acc-num">2</span>分。</h2>
+  <h2 class="section-title" set:html={t('title.access')}></h2>
 
   <picture class="access-image reveal">
     <source srcset="/img/optimized/interior-room.webp" type="image/webp">
-    <img src="/img/optimized/interior-room.jpg" alt="i-SPA代官山 店内・施術ルーム" width="1200" height="800" loading="lazy" decoding="async">
+    <img src="/img/optimized/interior-room.jpg" alt={t('access.alt')} width="1200" height="800" loading="lazy" decoding="async">
   </picture>
 
   <dl class="access-info reveal">
     <div class="access-row">
       <dt>Address</dt>
-      <dd>〒150-0021<br>東京都渋谷区恵比寿西2-20-8<br>パーフェクトルーム 611</dd>
+      <dd set:html={address}></dd>
     </div>
     <div class="access-row">
       <dt>Tel</dt>
@@ -25,7 +39,7 @@
     </div>
     <div class="access-row">
       <dt>Hours</dt>
-      <dd>10:00 - 21:00<br>定休日：不定休</dd>
+      <dd set:html={businessHours}></dd>
     </div>
     <div class="access-row">
       <dt>Payment</dt>
@@ -35,11 +49,10 @@
 
   <div class="map-wrap reveal">
     <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.1715667846534!2d139.7045798!3d35.6481444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bbec0690ab5%3A0xf41019f8118a046d!2zaS1TUEHku6PlrpjlsbEg44Oq44Oz44OR44Oe44OD44K144O844K444OY44OD44OJ44K544ORL2ktU1BBIERhaWthbnlhbWEgfCBPaWwgTHltcGhhdGljIE1hc3NhZ2UgJiBIZWFkIE1hc3NhZ2U!5e0!3m2!1sja!2sjp!4v1780390757668!5m2!1sja!2sjp"
+      src={mapUrl}
       title="i-SPA代官山 地図"
       loading="lazy"
       allowfullscreen
       referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 </section>
-

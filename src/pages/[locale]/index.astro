@@ -1,0 +1,19 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Home from "../../components/Home.astro";
+import { getEnabledLocales, DEFAULT_LOCALE } from "../../i18n/utils.ts";
+import { getSiteContent } from "../../lib/microcms/content";
+
+// Generate one page per enabled non-default locale (gated by ENABLED_LOCALES).
+export function getStaticPaths() {
+  return getEnabledLocales()
+    .filter((l) => l !== DEFAULT_LOCALE)
+    .map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params;
+const content = await getSiteContent();
+---
+<Layout locale={locale}>
+  <Home locale={locale} content={content} />
+</Layout>

@@ -1,13 +1,34 @@
 ---
 import '../styles/global.css';
+import { getEnabledLocales, localePath, DEFAULT_LOCALE } from '../i18n/utils.ts';
+
+interface Props {
+  locale?: string;
+  title?: string;
+  description?: string;
+}
+
+const {
+  locale = DEFAULT_LOCALE,
+  title = 'i-SPA代官山｜あなただけの癒し空間',
+  description = '代官山駅徒歩2分。1日3名様限定・完全予約制のプライベートリラクゼーションサロン。心身の疲れを溶かす、あなただけの癒し空間。',
+} = Astro.props;
+
+const enabled = getEnabledLocales();
 ---
 <!DOCTYPE html>
-<html lang="ja">
+<html lang={locale}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>i-SPA代官山｜あなただけの癒し空間</title>
-<meta name="description" content="代官山駅徒歩2分。1日3名様限定・完全予約制のプライベートリラクゼーションサロン。心身の疲れを溶かす、あなただけの癒し空間。">
+<title>{title}</title>
+<meta name="description" content={description}>
+
+<link rel="canonical" href={localePath(locale)}>
+{enabled.map((l) => (
+  <link rel="alternate" hreflang={l} href={localePath(l)} />
+))}
+<link rel="alternate" hreflang="x-default" href={localePath(DEFAULT_LOCALE)} />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -1,3 +1,9 @@
+---
+import { useTranslations, DEFAULT_LOCALE } from '../i18n/utils.ts';
+interface Props { locale?: string }
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const t = useTranslations(locale);
+---
 <section class="hero" id="top">
   <div class="hero-bg">
     <picture class="hero-picture">
@@ -8,9 +14,8 @@
     </picture>
   </div>
   <div class="hero-content">
-    <h1 class="hero-title">あなただけの癒し空間</h1>
-    <p class="hero-subtitle">1日3名様限定<br>心身の疲れをほぐす完全個室サロン</p>
-    <a href="#booking" class="hero-cta">ご予約</a>
+    <h1 class="hero-title">{t('hero.title')}</h1>
+    <p class="hero-subtitle" set:html={t('hero.subtitle')}></p>
+    <a href="#booking" class="hero-cta">{t('hero.cta')}</a>
   </div>
 </section>
-

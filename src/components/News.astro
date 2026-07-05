@@ -1,26 +1,47 @@
+---
+import { useTranslations, DEFAULT_LOCALE } from '../i18n/utils.ts';
+import { pick } from '../lib/microcms/pick';
+import type { SiteContent } from '../lib/microcms/types';
+interface Props { locale?: string; content?: SiteContent | null }
+const { locale = DEFAULT_LOCALE, content = null } = Astro.props;
+const t = useTranslations(locale);
+// CMS: news list (visible, sorted). SNS URLs from siteSettings; defaults equal the
+// current static hrefs so key-less output stays byte-identical.
+const newsItems = content?.news ? content.news.filter((n) => n.is_visible).sort((a, b) => a.sort_order - b.sort_order) : [];
+const ss = content?.siteSettings ?? null;
+const instagramUrl = ss?.instagram_url || 'https://www.instagram.com/i_spai_spa/';
+const lineUrl = ss?.line_url || 'https://line.me/R/ti/p/@622taojd';
+const fmtDate = (s?: string) => (s ? s.slice(0, 10).replace(/-/g, '.') : '');
+---
 <section class="section-wrap news" id="news">
   <div class="section-label">
     <span class="line"></span>
-    <span class="label">NEWS &amp; LINKS</span>
+    <span class="label">{t('label.news')}</span>
   </div>
-  <h2 class="section-title">お知らせ</h2>
+  <h2 class="section-title" set:html={t('title.news')}></h2>
 
   <div class="news-list">
+    {newsItems.length ? newsItems.map((n) => (
+      <div class="news-item reveal">
+        <div class="news-date">{fmtDate(n.publishedAt)}</div>
+        <div class="news-title">{pick(n, 'title', locale)}</div>
+      </div>
+    )) : (
     <div class="news-item reveal">
       <div class="news-date">2026.07.01</div>
       <div class="news-title">ホームページを公開いたしました。</div>
     </div>
+    )}
   </div>
 
   <h3 style="font-family: var(--font-jp); font-weight: 300; font-size: 18px; letter-spacing: 0.1em; margin-bottom: 16px;">Follow us</h3>
 
   <div class="sns-links">
-    <a href="https://www.instagram.com/i_spai_spa/" target="_blank" rel="noopener noreferrer" class="sns-link" aria-label="Instagram">
+    <a href={instagramUrl} target="_blank" rel="noopener noreferrer" class="sns-link" aria-label="Instagram">
       <img class="sns-ico" src="/img/sns/instagram.png" alt="Instagram">
     </a>
-    <a href="https://line.me/R/ti/p/@622taojd" target="_blank" rel="noopener noreferrer" class="sns-link" aria-label="公式LINE">
+    <a href={lineUrl} target="_blank" rel="noopener noreferrer" class="sns-link" aria-label="公式LINE">
       <img class="sns-ico" src="/img/sns/line.png" alt="公式LINE">
     </a>
   </div>
 </section>
-

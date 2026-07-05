@@ -1,19 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { DEFAULT_LOCALE, getEnabledLocales } from './src/i18n/locales.mjs';
 
-const ALL_LOCALES = ['ja', 'en', 'zh', 'es', 'ko'];
-
+// Locale generation is gated by ENABLED_LOCALES (see src/i18n/locales.mjs).
 // R1: ENABLED_LOCALES='' → ja only. e.g. ENABLED_LOCALES=en,zh to add more.
-const enabledRaw = process.env.ENABLED_LOCALES ?? '';
-const extraLocales = enabledRaw
-  ? enabledRaw.split(',').map(s => s.trim()).filter(s => ALL_LOCALES.includes(s))
-  : [];
-const locales = ['ja', ...extraLocales];
+const locales = getEnabledLocales();
 
 // https://astro.build/config
 export default defineConfig({
   i18n: {
-    defaultLocale: 'ja',
+    defaultLocale: DEFAULT_LOCALE,
     locales,
     routing: {
       prefixDefaultLocale: false,

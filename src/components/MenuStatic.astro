@@ -1,0 +1,174 @@
+---
+// Exact R2-2a static menu markup. Kept as its own component so that Astro renders it
+// at top-level (preserving HTML comments and h3 whitespace) — inside a ternary Fragment
+// those would be stripped, breaking the key-less byte-identity guarantee.
+---
+    <!-- ===== 系統1: オイルリンパマッサージ ===== -->
+    <div class="menu-group reveal" data-menu-group="oil">
+      <header class="menu-group-header">
+        <h3 class="menu-group-title">
+          オイルリンパマッサージ
+        </h3>
+      </header>
+      <picture class="menu-group-image">
+        <source srcset="/img/optimized/menu-oil.webp?v=2" type="image/webp">
+        <img src="/img/optimized/menu-oil.jpg?v=2" alt="オイルリンパマッサージ施術風景" width="1200" height="800" loading="lazy" decoding="async">
+      </picture>
+      <div class="menu-group-items">
+
+        <div class="menu-item" data-menu-id="oil-90">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-oil-90">
+            <span class="menu-name">
+              全身ほぐれる<br>オイルリンパマッサージ<br>90分
+            </span>
+            <span class="menu-price"><span class="was">¥19,800</span>¥14,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-oil-90">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">ピンポイントでしっかりほぐす！どこのお店でもイマイチすっきりしないマッサージ難民の方におススメ◎オーダーメイド可能♪ご延長は10分ごとにオプションから追加可能です◎【公式予約割引適用】</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-menu-id="oil-120">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-oil-120">
+            <span class="menu-name">
+              オイルリンパマッサージ<br>＋ヘッドスパ<br>120分
+            </span>
+            <span class="menu-price"><span class="was">¥26,400</span>¥19,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-oil-120">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">日頃の頑張っている自分自身へのご褒美に！背面全身＋全面全身（お腹含む）＋ヘッドスパのコース◎解されながら至福の時間をお過ごしください♪ご延長は10分ごとにオプションから追加可能です◎【公式予約割引適用】</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== 系統2: ドライボディマッサージ ===== -->
+    <div class="menu-group reveal" data-menu-group="dry">
+      <header class="menu-group-header">
+        <h3 class="menu-group-title">
+          ドライボディマッサージ
+        </h3>
+      </header>
+      <picture class="menu-group-image">
+        <source srcset="/img/optimized/menu-dry.webp?v=2" type="image/webp">
+        <img src="/img/optimized/menu-dry.jpg?v=2" alt="ドライボディマッサージ施術風景" width="1200" height="592" loading="lazy" decoding="async">
+      </picture>
+      <div class="menu-group-items">
+
+        <div class="menu-item" data-menu-id="dry-60">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-dry-60">
+            <span class="menu-name">
+              ドライボディマッサージ<br>（指圧＋ストレッチ）<br>60分
+            </span>
+            <span class="menu-price"><span class="was">¥13,200</span>¥9,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-dry-60">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">お洋服の上から指圧しほぐします(ストレッチ含む)♪お辛い箇所を中心に、隙間時間でほぐしたい方へおすすめ◎オーダーメイドも可能♪【公式予約割引適用】</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-menu-id="dry-90">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-dry-90">
+            <span class="menu-name">
+              ドライボディマッサージ<br>（指圧＋ストレッチ）<br>90分
+            </span>
+            <span class="menu-price"><span class="was">¥19,800</span>¥14,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-dry-90">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">オイルは使わずお洋服の上から指圧しほぐします（ストレッチ含む）♪楽な時間が持続するようなお身体へ導きます！ご延長は10分ごとにオプションから追加可能です◎【公式予約割引適用】</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-menu-id="dry-120">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-dry-120">
+            <span class="menu-name">
+              ドライボディマッサージ<br>＋ドライヘッドスパ<br>120分
+            </span>
+            <span class="menu-price"><span class="was">¥26,400</span>¥19,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-dry-120">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">オイルは使わずお洋服の上から指圧しほぐします（ストレッチ含む）♪楽な時間が持続するようなお身体へ導きます！ご延長は10分ごとにオプションから追加可能です◎【公式予約割引適用】</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== 系統3: ドライヘッドスパ ===== -->
+    <div class="menu-group reveal" data-menu-group="head">
+      <header class="menu-group-header">
+        <h3 class="menu-group-title">
+          ドライヘッドスパ
+        </h3>
+      </header>
+      <picture class="menu-group-image">
+        <source srcset="/img/optimized/menu-head.webp" type="image/webp">
+        <img src="/img/optimized/menu-head.jpg" alt="ドライヘッドスパ施術風景" width="1200" height="800" loading="lazy" decoding="async">
+      </picture>
+      <div class="menu-group-items">
+
+        <div class="menu-item" data-menu-id="head-45">
+          <button class="menu-summary" type="button" aria-expanded="false" aria-controls="menu-detail-head-45">
+            <span class="menu-name">
+              ドライヘッドスパ<br>45分
+            </span>
+            <span class="menu-price">¥9,900</span>
+            <span class="menu-toggle" aria-hidden="true"></span>
+          </button>
+          <div class="menu-detail" id="menu-detail-head-45">
+            <div class="menu-detail-inner">
+              <div class="menu-detail-content">
+                <p class="menu-lead">頭皮と目元の緊張をゆるめる。思考を休める静かな45分。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== オプション（項目を1件以上追加すると自動表示／0件なら非表示） ===== -->
+    <div class="menu-group menu-group-options reveal" data-menu-group="options" hidden>
+      <header class="menu-group-header">
+        <h3 class="menu-group-title">
+          オプション
+        </h3>
+      </header>
+      <ul class="menu-options-list">
+        <!-- OPTION_ITEMS_START : この範囲に <li class="menu-option-item"> を追加（CMS差し込み領域）。1件以上で自動表示されます。 -->
+        <!-- ▼追加テンプレート（コピーして name / desc / price を埋める。desc は任意）:
+        <li class="menu-option-item">
+          <span class="menu-option-name">オプション名</span>
+          <span class="menu-option-desc">説明文（任意・不要なら行ごと削除）</span>
+          <span class="menu-option-price">¥0,000</span>
+        </li>
+        -->
+        <!-- OPTION_ITEMS_END -->
+      </ul>
+    </div>

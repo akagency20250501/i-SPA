@@ -1,0 +1,321 @@
+---
+import Top from "./Top.astro";
+import Concept from "./Concept.astro";
+import Features from "./Features.astro";
+import Menu from "./Menu.astro";
+import Access from "./Access.astro";
+import Faq from "./Faq.astro";
+import Booking from "./Booking.astro";
+import News from "./News.astro";
+import { useTranslations, DEFAULT_LOCALE, FLAG_BY_LOCALE } from "../i18n/utils.ts";
+import type { SiteContent } from "../lib/microcms/types";
+
+interface Props { locale?: string; content?: SiteContent | null }
+const { locale = DEFAULT_LOCALE, content = null } = Astro.props;
+const t = useTranslations(locale);
+const headFlag = `fi ${FLAG_BY_LOCALE[locale] ?? "fi-jp"} lang-flag`;
+const active = (l: string) => (l === locale ? "current" : undefined);
+---
+{/* HEADER */}
+<header class="header" id="header">
+  <a href="#top" class="logo">
+    <picture>
+      <source srcset="/img/optimized/logo.webp" type="image/webp">
+      <img src="/img/optimized/logo.png" alt="i-SPA DAIKANYAMA" width="400" height="400" decoding="async">
+    </picture>
+  </a>
+
+  <div class="header-actions">
+    <button class="lang-toggle" id="langToggle" aria-label="Language">
+      <span class={headFlag} id="langCurrentFlag"></span>
+      <span class="chevron">▾</span>
+    </button>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="lang-dropdown" id="langDropdown">
+    <a href="/" class={active("ja")}>
+      <span class="fi fi-jp lang-flag"></span>
+      <span class="lang-label">日本語</span>
+      <span class="lang-code">JP</span>
+    </a>
+    <a href="/en/" class={active("en")}>
+      <span class="fi fi-us lang-flag"></span>
+      <span class="lang-label">English</span>
+      <span class="lang-code">EN</span>
+    </a>
+    <a href="/zh/" class={active("zh")}>
+      <span class="fi fi-cn lang-flag"></span>
+      <span class="lang-label">简体中文</span>
+      <span class="lang-code">ZH</span>
+    </a>
+    <a href="/es/" class={active("es")}>
+      <span class="fi fi-es lang-flag"></span>
+      <span class="lang-label">Español</span>
+      <span class="lang-code">ES</span>
+    </a>
+    <a href="/ko/" class={active("ko")}>
+      <span class="fi fi-kr lang-flag"></span>
+      <span class="lang-label">한국어</span>
+      <span class="lang-code">KO</span>
+    </a>
+  </div>
+</header>
+
+{/* NAV (hamburger fullscreen) */}
+<nav class="nav-overlay" id="navOverlay">
+  <ul class="nav-list">
+    <li><a href="#top" data-close><span>{t('nav.top')}</span></a></li>
+    <li><a href="#concept" data-close><span>{t('nav.concept')}</span></a></li>
+    <li><a href="#features" data-close><span>{t('nav.features')}</span></a></li>
+    <li><a href="#menu" data-close><span>{t('nav.menu')}</span></a></li>
+    <li><a href="#access" data-close><span>{t('nav.access')}</span></a></li>
+    <li><a href="#faq" data-close><span>{t('nav.faq')}</span></a></li>
+    <li><a href="#booking" data-close><span>{t('nav.booking')}</span></a></li>
+    <li><a href="#news" data-close><span>{t('nav.news')}</span></a></li>
+  </ul>
+</nav>
+
+<Top locale={locale} />
+<Concept locale={locale} content={content} />
+<Features locale={locale} content={content} />
+<Menu locale={locale} content={content} />
+<Access locale={locale} content={content} />
+{/* FAQ 回答はドラフト。クライアント確認後に確定 */}
+<Faq locale={locale} content={content} />
+<Booking locale={locale} content={content} />
+<News locale={locale} content={content} />
+{/* FOOTER */}
+<footer class="footer">
+  <div class="footer-logo">i-SPA . DAIKANYAMA</div>
+
+  <div class="footer-note" set:html={t('footer.note')}></div>
+
+  <div class="footer-links">
+    <a href="#" class="privacy-trigger" id="privacyTrigger">PRIVACY POLICY</a>
+    <a href="#access">ACCESS</a>
+    <a href="#booking">BOOKING</a>
+  </div>
+
+  <div class="footer-copy">© 2026 i-SPA DAIKANYAMA. All rights reserved.</div>
+</footer>
+
+{/* Privacy Policy Modal 内容はドラフト・本番前に法務確認推奨 */}
+<div class="modal-overlay" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal-panel">
+    <button class="modal-close" id="privacyClose" aria-label={t('privacy.close_aria')}>&times;</button>
+    <h2 id="privacyTitle">{t('privacy.title')}</h2>
+
+    <p set:html={t('privacy.intro')}></p>
+
+    <h3>{t('privacy.s1_title')}</h3>
+    <dl>
+      <dt>{t('privacy.s1_dt1')}</dt><dd>株式会社AK agency</dd>
+      <dt>{t('privacy.s1_dt2')}</dt><dd>神谷明良</dd>
+      <dt>{t('privacy.s1_dt3')}</dt><dd>〒150-0021 東京都渋谷区恵比寿西2-20-8 パーフェクトルーム611号室</dd>
+    </dl>
+
+    <h3>{t('privacy.s2_title')}</h3>
+    <p>{t('privacy.s2_body')}</p>
+
+    <h3>{t('privacy.s3_title')}</h3>
+    <p>{t('privacy.s3_body')}</p>
+
+    <h3>{t('privacy.s4_title')}</h3>
+    <p>{t('privacy.s4_body')}</p>
+
+    <h3>{t('privacy.s5_title')}</h3>
+    <p>{t('privacy.s5_body')}</p>
+
+    <h3>{t('privacy.s6_title')}</h3>
+    <p>{t('privacy.s6_body')}</p>
+
+    <h3>{t('privacy.s7_title')}</h3>
+    <p>{t('privacy.s7_body')}</p>
+
+    <h3>{t('privacy.s8_title')}</h3>
+    <p set:html={t('privacy.s8_body')}></p>
+
+    <h3>{t('privacy.s9_title')}</h3>
+    <p>{t('privacy.s9_body')}</p>
+
+    <div class="modal-meta">{t('privacy.meta')}</div>
+  </div>
+</div>
+
+{/* Persistent Reserve Bar */}
+<a href="#booking" class="reserve-bar" id="reserveBar" aria-label="ご予約はこちら">
+  <span class="reserve-bar-jp">{t('button.reserve_bar')}</span>
+  <span class="reserve-bar-arrow">→</span>
+</a>
+
+<script is:inline>
+// ===========================
+// Hamburger menu
+// ===========================
+const menuBtn = document.getElementById('menuBtn');
+const navOverlay = document.getElementById('navOverlay');
+const langToggle = document.getElementById('langToggle');
+const langDropdown = document.getElementById('langDropdown');
+
+function closeLangDropdown() {
+  langToggle.classList.remove('active');
+  langDropdown.classList.remove('open');
+}
+
+function closeMenu() {
+  menuBtn.classList.remove('open');
+  navOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+menuBtn.addEventListener('click', () => {
+  closeLangDropdown(); // 言語が開いてたら閉じる
+  menuBtn.classList.toggle('open');
+  navOverlay.classList.toggle('open');
+  document.body.style.overflow = navOverlay.classList.contains('open') ? 'hidden' : '';
+});
+
+document.querySelectorAll('[data-close]').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+// ===========================
+// Language dropdown
+// ===========================
+langToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeMenu(); // ハンバーガー開いてたら閉じる
+  langToggle.classList.toggle('active');
+  langDropdown.classList.toggle('open');
+});
+
+// 外側クリックで閉じる
+document.addEventListener('click', (e) => {
+  if (!langDropdown.contains(e.target) && !langToggle.contains(e.target)) {
+    closeLangDropdown();
+  }
+});
+
+// ESCキーで閉じる
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeLangDropdown();
+    closeMenu();
+  }
+});
+
+// ===========================
+// Header scroll
+// ===========================
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// ===========================
+// Scroll reveal
+// ===========================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===========================
+// Persistent Reserve Bar
+// ===========================
+const reserveBar = document.getElementById('reserveBar');
+const heroSection = document.getElementById('top');
+const bookingSection = document.getElementById('booking');
+const footer = document.querySelector('.footer');
+
+// ヒーロー過ぎたら表示、予約セクション内とフッターでは隠す
+const barController = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.target === heroSection) {
+      // ヒーローが見えてる間は隠す（最初のCTAボタンで誘導）
+      if (entry.isIntersecting) {
+        reserveBar.classList.remove('visible');
+      } else {
+        reserveBar.classList.add('visible');
+      }
+    }
+    if (entry.target === bookingSection || entry.target === footer) {
+      // 予約セクション or フッター表示中は隠す（重複回避）
+      if (entry.isIntersecting) {
+        reserveBar.classList.add('hidden');
+      } else {
+        reserveBar.classList.remove('hidden');
+      }
+    }
+  });
+}, { threshold: 0.3 });
+
+barController.observe(heroSection);
+barController.observe(bookingSection);
+barController.observe(footer);
+
+// クリック時：予約バー一時的に隠してスムーズスクロール
+reserveBar.addEventListener('click', () => {
+  reserveBar.classList.add('hidden');
+});
+
+// ===========================
+// Menu accordion（独立開閉・キーボード操作はbutton要素のネイティブ動作）
+// ===========================
+document.querySelectorAll('.menu-summary, .lang-note-summary').forEach(summary => {
+  summary.addEventListener('click', () => {
+    const expanded = summary.getAttribute('aria-expanded') === 'true';
+    summary.setAttribute('aria-expanded', String(!expanded));
+  });
+});
+// オプション：項目(li)が1件以上あれば表示（0件なら hidden のまま）
+document.querySelectorAll('[data-menu-group="options"]').forEach(function (g) {
+  if (g.querySelector('.menu-option-item')) { g.hidden = false; g.classList.add('visible'); }
+});
+// ===========================
+// FAQ accordion（独立開閉）
+// ===========================
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    const answer = item.querySelector('.faq-a');
+    const isOpen = item.classList.toggle('open');
+    q.setAttribute('aria-expanded', String(isOpen));
+    answer.style.maxHeight = isOpen ? answer.scrollHeight + 'px' : '0px';
+  });
+});
+// ===========================
+// Privacy Policy modal
+// ===========================
+const privacyModal = document.getElementById('privacyModal');
+const privacyTrigger = document.getElementById('privacyTrigger');
+const privacyClose = document.getElementById('privacyClose');
+
+function openPrivacy(e) {
+  if (e) e.preventDefault();
+  privacyModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closePrivacy() {
+  privacyModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+if (privacyTrigger) privacyTrigger.addEventListener('click', openPrivacy);
+if (privacyClose) privacyClose.addEventListener('click', closePrivacy);
+if (privacyModal) privacyModal.addEventListener('click', (e) => {
+  if (e.target === privacyModal) closePrivacy();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && privacyModal && privacyModal.classList.contains('open')) closePrivacy();
+});
+</script>

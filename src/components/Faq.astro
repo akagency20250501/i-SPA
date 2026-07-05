@@ -1,11 +1,32 @@
+---
+import { useTranslations, DEFAULT_LOCALE } from '../i18n/utils.ts';
+import { pick } from '../lib/microcms/pick';
+import type { SiteContent } from '../lib/microcms/types';
+interface Props { locale?: string; content?: SiteContent | null }
+const { locale = DEFAULT_LOCALE, content = null } = Astro.props;
+const t = useTranslations(locale);
+// CMS: faq list API (endpoint: faq), sorted by sort_order. Empty → static R2-2a.
+const qa = content?.faq ? [...content.faq].sort((a, b) => a.sort_order - b.sort_order) : [];
+---
 <section class="section-wrap faq" id="faq">
   <div class="section-label">
     <span class="line"></span>
-    <span class="label">Q&amp;A</span>
+    <span class="label">{t('label.faq')}</span>
   </div>
-  <h2 class="section-title">よくある<em>ご質問</em></h2>
+  <h2 class="section-title" set:html={t('title.faq')}></h2>
 
   <div class="faq-list">
+    {qa.length ? qa.map((item) => (
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          <span class="faq-mark">Q</span>
+          <span>{pick(item, 'question', locale)}</span>
+          <span class="faq-toggle" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner" set:html={pick(item, 'answer', locale)}></div></div>
+      </div>
+    )) : (
+    <Fragment>
     <div class="faq-item">
       <button class="faq-q" type="button" aria-expanded="false">
         <span class="faq-mark">Q</span>
@@ -50,6 +71,7 @@
       </button>
       <div class="faq-a"><div class="faq-a-inner">各種クレジットカード（Visa / Mastercard / JCB / American Express）に対応しております。交通系IC・PayPay・QRコード決済などのキャッシュレス決済もご利用いただけます。当店はキャッシュレス推奨店です。</div></div>
     </div>
+    </Fragment>
+    )}
   </div>
 </section>
-

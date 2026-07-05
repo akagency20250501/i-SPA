@@ -1,0 +1,78 @@
+{
+  "nav.top": "TOP",
+  "nav.concept": "CONCEPT",
+  "nav.features": "FEATURES",
+  "nav.menu": "MENU & PRICE",
+  "nav.access": "ACCESS",
+  "nav.faq": "Q&A",
+  "nav.booking": "BOOKING",
+  "nav.news": "NEWS",
+
+  "label.concept": "CONCEPT",
+  "label.features": "FEATURES",
+  "label.menu": "MENU & PRICE",
+  "label.access": "ACCESS",
+  "label.faq": "Q&A",
+  "label.booking": "BOOKING",
+  "label.news": "NEWS & LINKS",
+
+  "title.concept": "周りを気にする必要は<em>ありません</em>。",
+  "title.features": "<em>こだわり</em>",
+  "title.access": "代官山駅より<br>徒歩<span class=\"acc-num\">2</span>分。",
+  "title.faq": "よくある<em>ご質問</em>",
+  "title.booking": "ご予約",
+  "title.news": "お知らせ",
+
+  "hero.title": "あなただけの癒し空間",
+  "hero.subtitle": "1日3名様限定<br>心身の疲れをほぐす完全個室サロン",
+  "hero.cta": "ご予約",
+
+  "button.reserve_bar": "ご予約",
+  "button.booking": "予約",
+
+  "footer.note": "当店はリラクゼーションを目的として営業している。<br>完全予約制の健全サロンです。",
+
+  "booking.card_title": "オンライン予約",
+  "booking.card_body": "当店は完全予約制です。空き状況を確認のうえ、ご希望の日時でご予約いただけます。",
+
+  "privacy.close_aria": "閉じる",
+  "privacy.title": "プライバシーポリシー",
+  "privacy.intro": "i-SPA代官山<span class=\"nobr\">（以下「当店」）</span>は、お客様の個人情報の保護を重要と考え、以下の方針に基づき適切に取り扱います。",
+  "privacy.s1_title": "1. 事業者情報",
+  "privacy.s1_dt1": "事業者名",
+  "privacy.s1_dt2": "代表者",
+  "privacy.s1_dt3": "所在地",
+  "privacy.s2_title": "2. 取得する個人情報",
+  "privacy.s2_body": "当店は、ご予約・お問い合わせの際に、お名前・メールアドレス・電話番号等の個人情報を取得する場合があります。",
+  "privacy.s3_title": "3. 利用目的",
+  "privacy.s3_body": "取得した個人情報は、ご予約の確認・ご連絡、お問い合わせへの対応、サービスの提供および品質向上のために利用します。",
+  "privacy.s4_title": "4. 第三者への提供",
+  "privacy.s4_body": "当店は、法令に基づく場合を除き、ご本人の同意なく個人情報を第三者へ提供することはありません。",
+  "privacy.s5_title": "5. 個人情報の管理",
+  "privacy.s5_body": "当店は、個人情報への不正アクセス・紛失・漏えい等を防止するため、適切な安全管理措置を講じます。",
+  "privacy.s6_title": "6. 開示・訂正・削除",
+  "privacy.s6_body": "ご本人からの個人情報の開示・訂正・利用停止・削除のご請求には、本人確認のうえ、合理的な範囲で速やかに対応いたします。",
+  "privacy.s7_title": "7. アクセス解析ツール",
+  "privacy.s7_body": "当サイトでは、利用状況の把握のためアクセス解析ツールを使用する場合があります。これにはCookieが用いられることがありますが、個人を特定する情報は含まれません。Cookieはブラウザの設定で無効化できます。",
+  "privacy.s8_title": "8. お問い合わせ窓口",
+  "privacy.s8_body": "個人情報の取扱いに関するお問い合わせは、下記までご連絡ください。<br>電話：070-9235-4442",
+  "privacy.s9_title": "9. 改定",
+  "privacy.s9_body": "本ポリシーの内容は、法令の変更等に応じて予告なく改定する場合があります。",
+  "privacy.meta": "制定日：2026年7月1日",
+
+  "menu.group_oil": "オイルリンパマッサージ",
+  "menu.group_dry": "ドライボディマッサージ",
+  "menu.group_head": "ドライヘッドスパ",
+  "menu.group_options": "オプション",
+  "menu.intro_head": "その日その時の<br>あなたに最適なメニューをご用意",
+  "menu.intro_lead": "お身体の状態や、<br>抱えているストレスは日々変化します。<br>i-SPA代官山では、<br>マニュアル通りの施術は行いません。<br>施術前の丁寧なカウンセリングをもとに、<br>3つのベースコースからあなただけの<br><span class=\"nobr\">「フルオーダーメイド」</span>にて<span class=\"nobr\">メニューを組み立てます。</span>",
+
+  "concept.notice": "当店はリラクゼーションを目的とした完全予約制の健全サロンです。施術はすべて事前予約制でご案内しております。",
+
+  "menu.alt_oil": "オイルリンパマッサージ施術風景",
+  "menu.alt_dry": "ドライボディマッサージ施術風景",
+  "menu.alt_head": "ドライヘッドスパ施術風景",
+
+  "concept.alt": "代官山の完全個室サロンの空間",
+  "access.alt": "i-SPA代官山 店内・施術ルーム"
+}

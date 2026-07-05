@@ -1,14 +1,24 @@
+---
+import { useTranslations, DEFAULT_LOCALE } from '../i18n/utils.ts';
+import type { SiteContent } from '../lib/microcms/types';
+interface Props { locale?: string; content?: SiteContent | null }
+const { locale = DEFAULT_LOCALE, content = null } = Astro.props;
+const t = useTranslations(locale);
+// CMS: reservation_url (サロンコネクト). Default equals the current static URL → key-less byte-identical.
+const ss = content?.siteSettings ?? null;
+const reservationUrl = ss?.reservation_url || 'https://sc.salonconnect.jp/salonrsv/9910227316091322_9331_menu';
+---
 <section class="section-wrap booking" id="booking">
   <div class="section-label">
     <span class="line"></span>
-    <span class="label">BOOKING</span>
+    <span class="label">{t('label.booking')}</span>
   </div>
-  <h2 class="section-title">ご予約</h2>
+  <h2 class="section-title" set:html={t('title.booking')}></h2>
 
   <div class="booking-card reveal">
-    <h3>オンライン予約</h3>
-    <p>当店は完全予約制です。空き状況を確認のうえ、ご希望の日時でご予約いただけます。</p>
-    <a href="https://sc.salonconnect.jp/salonrsv/9910227316091322_9331_menu" class="booking-btn" target="_blank" rel="noopener">予約</a>
+    <h3>{t('booking.card_title')}</h3>
+    <p>{t('booking.card_body')}</p>
+    <a href={reservationUrl} class="booking-btn" target="_blank" rel="noopener">{t('button.booking')}</a>
     <div class="lang-note">
       <button class="lang-note-summary" type="button" aria-expanded="false" aria-controls="lang-note-detail">
         <span class="lang-note-label">日本語以外の言語利用の方</span>
