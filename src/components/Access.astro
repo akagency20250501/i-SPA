@@ -8,8 +8,13 @@ const t = useTranslations(locale);
 // current static values so key-less output is byte-identical. Tel / Station / Payment have
 // no schema field → kept static. access_text richEditor is unused (no matching UI slot).
 const ss = content?.siteSettings ?? null;
-const address = ss?.address || '〒150-0021<br>東京都渋谷区恵比寿西2-20-8<br>パーフェクトルーム 611';
-const businessHours = ss?.business_hours || '10:00 - 21:00<br>定休日：不定休';
+const address = locale === DEFAULT_LOCALE
+  ? (ss?.address || t('access.address'))
+  : t('access.address');
+// ja: CMS business_hours if available, else i18n. non-ja: always i18n (CMS field is single-language).
+const hours = locale === DEFAULT_LOCALE
+  ? (ss?.business_hours || t('access.hours'))
+  : t('access.hours');
 const mapUrl = ss?.map_embed_url || 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.1715667846534!2d139.7045798!3d35.6481444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bbec0690ab5%3A0xf41019f8118a046d!2zaS1TUEHku6PlrpjlsbEg44Oq44Oz44OR44Oe44OD44K144O844K444OY44OD44OJ44K544ORL2ktU1BBIERhaWthbnlhbWEgfCBPaWwgTHltcGhhdGljIE1hc3NhZ2UgJiBIZWFkIE1hc3NhZ2U!5e0!3m2!1sja!2sjp!4v1780390757668!5m2!1sja!2sjp';
 ---
 <section class="section-wrap access" id="access">
@@ -35,15 +40,15 @@ const mapUrl = ss?.map_embed_url || 'https://www.google.com/maps/embed?pb=!1m18!
     </div>
     <div class="access-row">
       <dt>Station</dt>
-      <dd>代官山駅より徒歩2分<br>恵比寿駅より徒歩6分</dd>
+      <dd set:html={t('access.station')}></dd>
     </div>
     <div class="access-row">
       <dt>Hours</dt>
-      <dd set:html={businessHours}></dd>
+      <dd set:html={hours}></dd>
     </div>
     <div class="access-row">
       <dt>Payment</dt>
-      <dd>Visa / Mastercard / JCB / American Express<br>交通系IC・PayPay・QRコード決済対応</dd>
+      <dd set:html={t('access.payment')}></dd>
     </div>
   </dl>
 

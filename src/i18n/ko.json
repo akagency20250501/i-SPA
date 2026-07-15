@@ -48,5 +48,14 @@
   "menu.alt_dry": "드라이 보디 마사지 시술 장면",
   "menu.alt_head": "드라이 헤드 스파 시술 장면",
   "concept.alt": "다이칸야마의 완전 개인실 살롱 공간",
-  "access.alt": "i-SPA 다이칸야마 내부·시술 룸"
+  "access.alt": "i-SPA 다이칸야마 내부·시술 룸",
+  "access.station": "다이칸야마역에서 도보 2분<br>에비스역에서 도보 6분",
+  "access.payment": "Visa / Mastercard / JCB / American Express<br>교통계 IC·PayPay·QR코드 결제 지원",
+  "access.address": "Perfect Room 611, 2-20-8 Ebisu-nishi, Shibuya-ku, Tokyo 150-0021",
+  "privacy.s1_company": "AK agency Co., Ltd.",
+  "privacy.s1_person": "Akiyoshi Kamiya",
+  "privacy.s1_address": "Perfect Room 611, 2-20-8 Ebisu-nishi, Shibuya-ku, Tokyo 150-0021",
+  "booking.lang_note_label": "일본어 이외의 언어 이용자",
+  "booking.lang_note_1": "예약 페이지는 브라우저의 번역 기능을 이용해 주세요.",
+  "booking.lang_note_2": "예약 시 요일 표기 등 일부 번역이 완벽하지 않을 수 있습니다."
 }

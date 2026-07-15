@@ -48,5 +48,14 @@
   "menu.alt_dry": "Escena del masaje corporal en seco",
   "menu.alt_head": "Escena del spa capilar en seco",
   "concept.alt": "El espacio del salón totalmente privado en Daikanyama",
-  "access.alt": "i-SPA Daikanyama interior y sala de tratamiento"
+  "access.alt": "i-SPA Daikanyama interior y sala de tratamiento",
+  "access.station": "2 minutos a pie de la estación de Daikanyama<br>6 minutos a pie de la estación de Ebisu",
+  "access.payment": "Visa / Mastercard / JCB / American Express<br>Se aceptan tarjetas IC de transporte, PayPay y pagos con código QR",
+  "access.address": "Perfect Room 611, 2-20-8 Ebisu-nishi, Shibuya-ku, Tokyo 150-0021",
+  "privacy.s1_company": "AK agency Co., Ltd.",
+  "privacy.s1_person": "Akiyoshi Kamiya",
+  "privacy.s1_address": "Perfect Room 611, 2-20-8 Ebisu-nishi, Shibuya-ku, Tokyo 150-0021",
+  "booking.lang_note_label": "Para hablantes de otros idiomas",
+  "booking.lang_note_1": "Utilice la función de traducción de su navegador para la página de reservas.",
+  "booking.lang_note_2": "Algunos textos, como los días de la semana, podrían no traducirse perfectamente."
 }

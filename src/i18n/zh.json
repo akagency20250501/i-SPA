@@ -48,5 +48,14 @@
   "menu.alt_dry": "干式身体按摩护理场景",
   "menu.alt_head": "干式头部SPA护理场景",
   "concept.alt": "代官山的全独立包间沙龙空间",
-  "access.alt": "i-SPA代官山 店内·护理室"
+  "access.alt": "i-SPA代官山 店内·护理室",
+  "access.station": "距代官山站步行2分钟<br>距恵比寿站步行6分钟",
+  "access.payment": "Visa / Mastercard / JCB / American Express<br>支持交通系IC卡·PayPay·二维码支付",
+  "access.address": "Perfect Room 611, 2-20-8 Ebisu-nishi, Shibuya-ku, Tokyo 150-0021",
+  "privacy.s1_company": "AK agency Co., Ltd.",
+  "privacy.s1_person": "Akiyoshi Kamiya",
+  "privacy.s1_address": "Perfect Room 611, 2-20-8 Ebisu-nishi, Shibuya-ku, Tokyo 150-0021",
+  "booking.lang_note_label": "非日语使用者请点击",
+  "booking.lang_note_1": "预约页面请使用浏览器的翻译功能。",
+  "booking.lang_note_2": "预约时的星期显示等，部分翻译可能不够完善。"
 }

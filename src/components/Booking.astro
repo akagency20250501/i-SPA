@@ -21,14 +21,14 @@ const reservationUrl = ss?.reservation_url || 'https://sc.salonconnect.jp/salonr
     <a href={reservationUrl} class="booking-btn" target="_blank" rel="noopener">{t('button.booking')}</a>
     <div class="lang-note">
       <button class="lang-note-summary" type="button" aria-expanded="false" aria-controls="lang-note-detail">
-        <span class="lang-note-label">日本語以外の言語利用の方</span>
+        <span class="lang-note-label">{t('booking.lang_note_label')}</span>
         <span class="lang-note-toggle" aria-hidden="true"></span>
       </button>
       <div class="lang-note-detail" id="lang-note-detail">
         <div class="lang-note-detail-inner">
           <div class="lang-note-detail-content">
-            <p>※予約ページはブラウザの翻訳機能をご利用ください。</p>
-            <p>※予約時の曜日の表記など、一部翻訳が完璧でない場合があります。</p>
+            <p>{t('booking.lang_note_1')}</p>
+            <p>{t('booking.lang_note_2')}</p>
           </div>
         </div>
       </div>
