@@ -348,6 +348,7 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 18px;
   opacity: 0;
   animation: fadeUp 1.2s var(--easing) 0.5s forwards;
+  text-wrap: balance;
 }
 
 .hero-subtitle {
@@ -476,6 +477,13 @@ section { position: relative; z-index: 2; }
   font-style: italic;
   font-weight: 300;
   color: var(--text-primary);
+}
+:lang(en) .section-title em,
+:lang(es) .section-title em {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  color: inherit;
 }
 .concept-title {
   font-size: clamp(17px, 5.05vw, 30px);
@@ -698,6 +706,8 @@ section { position: relative; z-index: 2; }
   letter-spacing: 0.08em;
   color: var(--text-primary);
   line-height: 1.6;
+  /* CMS name の \n を文節改行として復活（全言語共通）。normal だと \n が空白化しベタ折り返しになる。 */
+  white-space: pre-line;
 }
 .menu-name .en {
   display: block;
