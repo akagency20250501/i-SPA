@@ -59,7 +59,7 @@ const stripBr = (v) => String(v).replace(/<br\s*\/?>/gi, '\n');
 
 // ---- static (language-neutral) values, from seed-source-ja.md ------------
 const SCALARS = {
-  business_hours: '10:00 - 21:00<br>定休日：不定休',
+  business_hours: '11:00 - 22:00<br>定休日：不定休',
   address: '〒150-0021<br>東京都渋谷区恵比寿西2-20-8<br>パーフェクトルーム 611',
   map_embed_url:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3242.1715667846534!2d139.7045798!3d35.6481444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bbec0690ab5%3A0xf41019f8118a046d!2zaS1TUEHku6PlrpjlsbEg44Oq44Oz44OR44Oe44OD44K144O844K444OY44OD44OJ44K544ORL2ktU1BBIERhaWthbnlhbWEgfCBPaWwgTHltcGhhdGljIE1hc3NhZ2UgJiBIZWFkIE1hc3NhZ2U!5e0!3m2!1sja!2sjp!4v1780390757668!5m2!1sja!2sjp',
