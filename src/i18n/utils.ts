@@ -12,8 +12,10 @@ const dictionaries: Record<string, Dict> = { ja, en, zh, es, ko };
 /**
  * Returns a translator for `locale`.
  * Fallback chain: locale dictionary → ja dictionary → the raw key.
- * (en/zh/es/ko dictionaries are intentionally empty until translations land in R2-2b,
- *  so every non-ja page currently renders the ja framing text.)
+ * (en/zh/es/ko dictionaries have been fully populated since 192b8b7 "complete
+ *  5-locale support" (2026-07-05). The only keys intentionally absent from
+ *  them are nav.* / label.* (15 keys): those brand labels are English literals
+ *  even in ja.json, so the fallback to ja resolves them correctly for every locale.)
  */
 export function useTranslations(locale: string) {
   const dict = dictionaries[locale] ?? {};
